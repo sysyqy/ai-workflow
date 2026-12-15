@@ -1,0 +1,32 @@
+# 隐私数据与个人配置隔离（公开仓库铁律）
+private/
+data/
+logs/
+exports/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.csv
+*.xlsx
+*.jsonl
+
+# 个人本地覆盖与密钥
+.env
+.env.*
+*.local.md
+*secret*
+*credential*
+*key*.json
+*.bak
+*.bak-*
+
+# 运行环境与系统杂项
+.venv/
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+desktop.ini

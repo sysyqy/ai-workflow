@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 312" width="960" height="312" role="img" aria-label="Context Convergence Metrics Light">
+  <rect x="0.5" y="0.5" width="959" height="311" rx="16" fill="#F5F5F7" stroke="rgba(0,0,0,0.06)" stroke-width="1"/>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <text x="32" y="36" fill="#0071E3" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', monospace" font-size="11" font-weight="500" letter-spacing="1.2">01 / BENCHMARK</text>
+    <text x="32" y="58" fill="#1D1D1F" font-size="15" font-weight="600">常驻上下文收敛对比（去网格基线版）</text>
+
+    <!-- Legend -->
+    <rect x="376" y="45" width="10" height="10" rx="3" fill="#D2D2D7"/>
+    <text x="392" y="54" fill="#6E6E73" font-size="11.5">基线 / 上限</text>
+    <rect x="472" y="45" width="10" height="10" rx="3" fill="#0071E3"/>
+    <text x="488" y="54" fill="#1D1D1F" font-size="11.5" font-weight="500">收敛后现状</text>
+
+    <!-- Clean horizontal bars (x=184..484 => 300px = 100%, zero noisy gridlines) -->
+    <text x="32" y="98" fill="#1D1D1F" font-size="12.5" font-weight="600">AGENTS.md 行数</text>
+    <text x="32" y="114" fill="#6E6E73" font-size="11">对比 45 行上限</text>
+    <rect x="184" y="84" width="300" height="10" rx="5" fill="#E5E5EA"/>
+    <text x="492" y="93" fill="#6E6E73" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="10.5">45 行</text>
+    <rect x="184" y="100" width="153" height="10" rx="5" fill="#0071E3"/>
+    <text x="345" y="109" fill="#0071E3" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="11" font-weight="600">23 行 (-48.9%)</text>
+
+    <text x="32" y="158" fill="#1D1D1F" font-size="12.5" font-weight="600">常驻规则总体积</text>
+    <text x="32" y="174" fill="#6E6E73" font-size="11">主规则 + 机器侧</text>
+    <rect x="184" y="144" width="300" height="10" rx="5" fill="#E5E5EA"/>
+    <text x="492" y="153" fill="#6E6E73" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="10.5">100%</text>
+    <rect x="184" y="160" width="207" height="10" rx="5" fill="#0071E3"/>
+    <text x="399" y="169" fill="#0071E3" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="11" font-weight="600">~69% (-31%)</text>
+
+    <text x="32" y="218" fill="#1D1D1F" font-size="12.5" font-weight="600">单工具机器侧指针</text>
+    <text x="32" y="234" fill="#6E6E73" font-size="11">正文抄录 vs 薄指针</text>
+    <rect x="184" y="204" width="300" height="10" rx="5" fill="#E5E5EA"/>
+    <text x="492" y="213" fill="#6E6E73" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="10.5">100%</text>
+    <rect x="184" y="220" width="168" height="10" rx="5" fill="#0071E3"/>
+    <text x="360" y="229" fill="#0071E3" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="11" font-weight="600">~56% (-44%)</text>
+
+    <!-- Single clean baseline axis -->
+    <line x1="184" y1="252" x2="484" y2="252" stroke="rgba(0,0,0,0.08)" stroke-width="1"/>
+    <g fill="#6E6E73" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="10">
+      <text x="184" y="268">0%</text>
+      <text x="334" y="268" text-anchor="middle">50%</text>
+      <text x="484" y="268" text-anchor="end">100%</text>
+    </g>
+
+    <!-- Right KPI Grid (x=592, w=336 => 2*160 + 16 = 336) -->
+    <g transform="translate(592, 32)">
+      <rect x="0" y="0" width="160" height="68" rx="10" fill="#FFFFFF"/>
+      <text x="16" y="32" fill="#1D1D1F" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="20" font-weight="600">N → 1</text>
+      <text x="16" y="52" fill="#6E6E73" font-size="11.5">正文维护入口</text>
+
+      <rect x="176" y="0" width="160" height="68" rx="10" fill="#FFFFFF"/>
+      <text x="192" y="32" fill="#1D1D1F" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="20" font-weight="600">0 行</text>
+      <text x="192" y="52" fill="#6E6E73" font-size="11.5">按需技能常驻正文</text>
+
+      <rect x="0" y="84" width="160" height="68" rx="10" fill="#FFFFFF"/>
+      <text x="16" y="116" fill="#0071E3" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="20" font-weight="600">5–6 行</text>
+      <text x="16" y="136" fill="#6E6E73" font-size="11.5">每工具机器侧指针</text>
+
+      <rect x="176" y="84" width="160" height="68" rx="10" fill="#FFFFFF"/>
+      <text x="192" y="116" fill="#1D1D1F" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="20" font-weight="600">32 KiB</text>
+      <text x="192" y="136" fill="#6E6E73" font-size="11.5">Codex 串联上限</text>
+
+      <rect x="0" y="168" width="336" height="72" rx="10" fill="#FFFFFF"/>
+      <text x="16" y="191" fill="#1D1D1F" font-size="11" font-weight="600">自动发现</text>
+      <text x="72" y="191" fill="#6E6E73" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="10.5">Antigravity · Codex · DSH → AGENTS</text>
+      <text x="16" y="211" fill="#1D1D1F" font-size="11" font-weight="600">文件透传</text>
+      <text x="72" y="211" fill="#6E6E73" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="10.5">Claude Code → CLAUDE.md (@import)</text>
+      <text x="16" y="231" fill="#1D1D1F" font-size="11" font-weight="600">手动映射</text>
+      <text x="72" y="231" fill="#6E6E73" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="10.5">豆包 · 网页端 → rules/prompt-pack</text>
+    </g>
+
+    <text x="32" y="294" fill="#6E6E73" font-size="10.5">口径：行数取自 templates/root/AGENTS.md（23 行 / 零括号）；体积降幅取自多工具长规则收敛至薄指针与按需技能的脱敏实测基线。</text>
+  </g>
+</svg>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 304" width="960" height="304" role="img" aria-label="AI Workflow Banner Light">
+  <rect x="0.5" y="0.5" width="959" height="303" rx="16" fill="#F5F5F7" stroke="rgba(0,0,0,0.06)" stroke-width="1"/>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <text x="48" y="64" fill="#0071E3" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', Consolas, monospace" font-size="11" font-weight="500" letter-spacing="1.2">WORKSPACE SPECIFICATION · MIT</text>
+    <text x="48" y="116" fill="#1D1D1F" font-size="40" font-weight="600" letter-spacing="-1">AI Workflow</text>
+    <text x="48" y="152" fill="#1D1D1F" font-size="17" font-weight="500">多 AI 统一工作区配置规范与协作协议</text>
+    <text x="48" y="180" fill="#6E6E73" font-size="13" font-weight="400">单真相源收敛 · L0–L3 分级审批门禁 · 按需技能加载</text>
+
+    <!-- 3 Minimal Spec Pills (y=224, h=32, rx=8, gap=12) -->
+    <g font-size="12" font-weight="500">
+      <rect x="48" y="224" width="144" height="32" rx="8" fill="#FFFFFF"/>
+      <text x="120" y="244" fill="#0071E3" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', monospace" text-anchor="middle">AGENTS.md 23/45</text>
+
+      <rect x="204" y="224" width="128" height="32" rx="8" fill="#FFFFFF"/>
+      <text x="268" y="244" fill="#1D1D1F" text-anchor="middle">L0–L3 分级门禁</text>
+
+      <rect x="344" y="224" width="120" height="32" rx="8" fill="#FFFFFF"/>
+      <text x="404" y="244" fill="#1D1D1F" text-anchor="middle">7 类工具适配</text>
+    </g>
+  </g>
+
+  <!-- Right 3-Layer Panel (x=544, y=32, w=368, h=240 => 544+368+48=960) -->
+  <g transform="translate(544, 32)" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <rect x="0" y="0" width="368" height="240" rx="14" fill="#FFFFFF" stroke="rgba(0,0,0,0.06)" stroke-width="1"/>
+
+    <rect x="16" y="20" width="336" height="56" rx="10" fill="#EAF3FC"/>
+    <rect x="28" y="32" width="3" height="32" rx="1.5" fill="#0071E3"/>
+    <text x="42" y="45" fill="#1D1D1F" font-size="13" font-weight="600">Layer 1 · 常驻核心（./ 相对路径）</text>
+    <text x="42" y="64" fill="#0071E3" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', monospace" font-size="11">AGENTS.md (23 行) · CLAUDE.md</text>
+
+    <line x1="184" y1="76" x2="184" y2="92" stroke="#D2D2D7" stroke-width="1"/>
+
+    <rect x="16" y="92" width="336" height="56" rx="10" fill="#F5F5F7"/>
+    <rect x="28" y="104" width="3" height="32" rx="1.5" fill="#AEAEB2"/>
+    <text x="42" y="117" fill="#1D1D1F" font-size="13" font-weight="600">Layer 2 · 机器侧薄指针（5–6 行）</text>
+    <text x="42" y="136" fill="#6E6E73" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', monospace" font-size="11">Antigravity · Claude · Codex · DSH</text>
+
+    <line x1="184" y1="148" x2="184" y2="164" stroke="#D2D2D7" stroke-width="1"/>
+
+    <rect x="16" y="164" width="336" height="56" rx="10" fill="#F5F5F7"/>
+    <rect x="28" y="176" width="3" height="32" rx="1.5" fill="#AEAEB2"/>
+    <text x="42" y="189" fill="#1D1D1F" font-size="13" font-weight="600">Layer 3 · 按需流程、技能与口令</text>
+    <text x="42" y="208" fill="#6E6E73" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', monospace" font-size="11">rules/ · .agents/skills/ · prompts/</text>
+  </g>
+</svg>

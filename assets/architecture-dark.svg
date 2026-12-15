@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 416" width="960" height="416" role="img" aria-label="Three-Layer Architecture Dark">
+  <defs>
+    <marker id="ad960" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 7 4 L 0 7 z" fill="#636366"/>
+    </marker>
+  </defs>
+
+  <rect x="0.5" y="0.5" width="959" height="415" rx="16" fill="#0A0A0D" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <text x="32" y="38" fill="#2997FF" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', monospace" font-size="11" font-weight="500" letter-spacing="1.2">02 / ARCHITECTURE</text>
+    <text x="32" y="60" fill="#F5F5F7" font-size="15" font-weight="600">三层配置解耦架构 · Clients → 薄指针映射层 → 工作区单一真相源</text>
+
+    <g transform="translate(32, 80)" text-anchor="middle">
+      <rect x="0" y="0" width="136" height="52" rx="10" fill="#141418"/>
+      <text x="68" y="23" fill="#F5F5F7" font-size="12.5" font-weight="600">Antigravity</text>
+      <text x="68" y="40" fill="#8E8E93" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="10">AGENTS + Skills</text>
+
+      <rect x="152" y="0" width="136" height="52" rx="10" fill="#141418"/>
+      <text x="220" y="23" fill="#F5F5F7" font-size="12.5" font-weight="600">Claude Code</text>
+      <text x="220" y="40" fill="#8E8E93" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="10">CLAUDE.md (@)</text>
+
+      <rect x="304" y="0" width="136" height="52" rx="10" fill="#141418"/>
+      <text x="372" y="23" fill="#F5F5F7" font-size="12.5" font-weight="600">Codex / Cursor</text>
+      <text x="372" y="40" fill="#8E8E93" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="10">AGENTS 发现链</text>
+
+      <rect x="456" y="0" width="136" height="52" rx="10" fill="#141418"/>
+      <text x="524" y="23" fill="#F5F5F7" font-size="12.5" font-weight="600">DSH / WorkBuddy</text>
+      <text x="524" y="40" fill="#8E8E93" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="10">规则 + 文字门禁</text>
+
+      <rect x="608" y="0" width="136" height="52" rx="10" fill="#141418"/>
+      <text x="676" y="23" fill="#F5F5F7" font-size="12.5" font-weight="600">豆包本地模式</text>
+      <text x="676" y="40" fill="#8E8E93" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="10">自定义技能入口</text>
+
+      <rect x="760" y="0" width="136" height="52" rx="10" fill="#141418"/>
+      <text x="828" y="23" fill="#F5F5F7" font-size="12.5" font-weight="600">网页端 AI</text>
+      <text x="828" y="40" fill="#8E8E93" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="10">System Prompt</text>
+    </g>
+
+    <g stroke="#48484A" stroke-width="1" fill="none">
+      <path d="M 100 132 V 148 H 556 V 132 M 252 132 V 148 M 404 132 V 148"/>
+      <line x1="328" y1="148" x2="328" y2="162" marker-end="url(#ad960)"/>
+      <path d="M 708 132 V 148 H 860 V 132"/>
+      <line x1="784" y1="148" x2="784" y2="162" marker-end="url(#ad960)"/>
+    </g>
+
+    <rect x="32" y="164" width="592" height="64" rx="10" fill="#141418"/>
+    <text x="48" y="190" fill="#F5F5F7" font-size="13" font-weight="600">Layer 2a · 机器侧薄指针（5–6 行 / 工具，不复制正文）</text>
+    <text x="48" y="211" fill="#8E8E93" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="11">~/.gemini/config/rules/ · ~/.claude/CLAUDE.md · ~/.codex/ · ~/.dsh/</text>
+
+    <rect x="640" y="164" width="288" height="64" rx="10" fill="#141418"/>
+    <text x="656" y="190" fill="#F5F5F7" font-size="13" font-weight="600">Layer 2b · 手动入口映射</text>
+    <text x="656" y="211" fill="#8E8E93" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="11">rules/prompt-pack.md</text>
+
+    <line x1="328" y1="228" x2="328" y2="254" stroke="#48484A" stroke-width="1" marker-end="url(#ad960)"/>
+    <line x1="784" y1="228" x2="784" y2="254" stroke="#48484A" stroke-width="1" marker-end="url(#ad960)"/>
+
+    <rect x="32" y="256" width="896" height="128" rx="12" fill="#102033"/>
+    <rect x="32" y="256" width="896" height="2" rx="1" fill="#2997FF"/>
+    <text x="48" y="282" fill="#2997FF" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="11" font-weight="600">SINGLE SOURCE OF TRUTH · &lt;WORKSPACE_ROOT&gt; · 全相对路径 ./ 跨设备便携</text>
+
+    <g transform="translate(48, 296)">
+      <rect x="0" y="0" width="204" height="72" rx="10" fill="#141418"/>
+      <text x="14" y="20" fill="#2997FF" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="10" font-weight="600">LAYER 1 · 常驻核心</text>
+      <text x="14" y="39" fill="#F5F5F7" font-size="12.5" font-weight="600">AGENTS &amp; CLAUDE.md</text>
+      <text x="14" y="57" fill="#8E8E93" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="10.5">23 行 (≤45) · 零括号</text>
+
+      <rect x="220" y="0" width="204" height="72" rx="10" fill="#141418"/>
+      <text x="234" y="20" fill="#8E8E93" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="10" font-weight="500">LAYER 3 · 按需流程</text>
+      <text x="234" y="39" fill="#F5F5F7" font-size="12.5" font-weight="600">rules/ 规范与总账</text>
+      <text x="234" y="57" fill="#8E8E93" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="10.5">workflow · snapshot</text>
+
+      <rect x="440" y="0" width="204" height="72" rx="10" fill="#141418"/>
+      <text x="454" y="20" fill="#8E8E93" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="10" font-weight="500">LAYER 3 · 按需技能</text>
+      <text x="454" y="39" fill="#F5F5F7" font-size="12.5" font-weight="600">.agents/skills/</text>
+      <text x="454" y="57" fill="#8E8E93" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="10.5">触发加载 · 0 行常驻</text>
+
+      <rect x="660" y="0" width="204" height="72" rx="10" fill="#141418"/>
+      <text x="674" y="20" fill="#8E8E93" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="10" font-weight="500">LAYER 3 · 隔离边界</text>
+      <text x="674" y="39" fill="#F5F5F7" font-size="12.5" font-weight="600">repos / projects</text>
+      <text x="674" y="57" fill="#8E8E93" font-family="ui-monospace, 'SFMono-Regular', monospace" font-size="10.5">四件套 · 根目录自检</text>
+    </g>
+  </g>
+</svg>

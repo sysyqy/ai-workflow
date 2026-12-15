@@ -1,0 +1,1790 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Workflow：一套规则用好所有 AI</title>
+  <meta name="description" content="用一套跨电脑通用的 AGENTS.md 与按需 SKILL.md 技能，统一管理 Antigravity、Claude Code、Codex、Cursor、DSH 与豆包，防乱改文件、省 Token、换工具不失忆。" />
+  <link rel="canonical" href="https://sysyqy.github.io/ai-workflow/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://sysyqy.github.io/ai-workflow/" />
+  <meta property="og:title" content="AI Workflow：一套规则用好所有 AI" />
+  <meta property="og:description" content="基于 AGENTS.md 与 SKILL.md 的多 AI 统一工作流，防乱改文件、省 Token、跨电脑即插即用。" />
+  <meta property="og:image" content="https://sysyqy.github.io/ai-workflow/og-cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="AI Workflow：一套规则用好所有 AI" />
+  <meta name="twitter:description" content="基于 AGENTS.md 与 SKILL.md 的多 AI 统一工作流，支持 Claude Code、Codex、Cursor 与 Antigravity。" />
+  <meta name="twitter:image" content="https://sysyqy.github.io/ai-workflow/og-cover.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" />
+  <style>
+    :root {
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-6: 24px;
+      --space-8: 32px;
+      --space-12: 48px;
+      --space-16: 64px;
+
+      --container-max: 1120px;
+      --grid-gutter: var(--space-6);
+
+      --radius-sm: 10px;
+      --radius-md: 18px;
+      --radius-lg: 26px;
+
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+        "Inter", "PingFang SC", "Microsoft YaHei", sans-serif;
+      --font-mono: ui-monospace, "SFMono-Regular", "JetBrains Mono",
+        "Cascadia Mono", Consolas, monospace;
+
+      --text-display: clamp(2rem, 4vw, 3rem);
+      --text-h2: clamp(1.5rem, 2.4vw, 1.75rem);
+      --text-lead: 1.0625rem;
+      --text-h3: 1rem;
+      --text-body: 0.9375rem;
+      --text-sm: 0.875rem;
+      --text-code: 0.8125rem;
+      --text-xs: 0.75rem;
+
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --dur-fast: 160ms;
+      --dur-base: 240ms;
+    }
+
+    /* Apple Liquid Glass — Light Mode */
+    :root,
+    [data-theme="light"] {
+      --canvas-bg: #eef2f7;
+      --blob-1: rgba(0, 122, 255, 0.22);
+      --blob-2: rgba(110, 96, 245, 0.16);
+      --blob-3: rgba(34, 197, 194, 0.16);
+
+      --glass-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.68) 0%, rgba(255, 255, 255, 0.42) 100%);
+      --glass-bg-strong: linear-gradient(145deg, rgba(255, 255, 255, 0.86) 0%, rgba(255, 255, 255, 0.64) 100%);
+      --glass-nested: rgba(255, 255, 255, 0.48);
+      --glass-nested-hover: rgba(255, 255, 255, 0.78);
+      --glass-nav: rgba(255, 255, 255, 0.6);
+      --glass-code: rgba(246, 248, 252, 0.8);
+      --glass-rim-glow: rgba(255, 255, 255, 0.88);
+
+      --glass-border: rgba(255, 255, 255, 0.8);
+      --glass-outer-stroke: rgba(15, 23, 42, 0.08);
+      --glass-spec-top: rgba(255, 255, 255, 0.98);
+      --glass-spec-bottom: rgba(15, 23, 42, 0.07);
+      --glass-shadow:
+        0 18px 42px rgba(15, 23, 42, 0.08),
+        0 4px 12px rgba(15, 23, 42, 0.04);
+      --glass-nav-shadow:
+        0 12px 32px rgba(15, 23, 42, 0.09),
+        0 2px 6px rgba(15, 23, 42, 0.04);
+
+      --ink-primary: #1d1d1f;
+      --ink-secondary: #48484c;
+      --ink-tertiary: #6e6e73;
+      --ink-inverse: #ffffff;
+
+      --accent: #0071e3;
+      --accent-hover: #0077ed;
+      --accent-tint: rgba(0, 113, 227, 0.12);
+      --bar-track: rgba(29, 29, 31, 0.11);
+      --hairline: rgba(15, 23, 42, 0.09);
+    }
+
+    /* Apple Liquid Glass — Dark Mode */
+    [data-theme="dark"] {
+      --canvas-bg: #08090d;
+      --blob-1: rgba(41, 151, 255, 0.2);
+      --blob-2: rgba(94, 92, 230, 0.16);
+      --blob-3: rgba(48, 209, 194, 0.12);
+
+      --glass-bg: linear-gradient(145deg, rgba(34, 36, 44, 0.62) 0%, rgba(18, 19, 24, 0.46) 100%);
+      --glass-bg-strong: linear-gradient(145deg, rgba(44, 46, 56, 0.8) 0%, rgba(24, 25, 32, 0.66) 100%);
+      --glass-nested: rgba(255, 255, 255, 0.05);
+      --glass-nested-hover: rgba(255, 255, 255, 0.11);
+      --glass-nav: rgba(24, 26, 34, 0.64);
+      --glass-code: rgba(10, 11, 16, 0.74);
+      --glass-rim-glow: rgba(255, 255, 255, 0.16);
+
+      --glass-border: rgba(255, 255, 255, 0.14);
+      --glass-outer-stroke: rgba(0, 0, 0, 0.45);
+      --glass-spec-top: rgba(255, 255, 255, 0.26);
+      --glass-spec-bottom: rgba(0, 0, 0, 0.35);
+      --glass-shadow:
+        0 20px 48px rgba(0, 0, 0, 0.44),
+        0 4px 12px rgba(0, 0, 0, 0.28);
+      --glass-nav-shadow:
+        0 14px 36px rgba(0, 0, 0, 0.5);
+
+      --ink-primary: #f5f5f7;
+      --ink-secondary: #b0b0b8;
+      --ink-tertiary: #8e8e93;
+      --ink-inverse: #ffffff;
+
+      --accent: #2997ff;
+      --accent-hover: #47a6ff;
+      --accent-tint: rgba(41, 151, 255, 0.18);
+      --bar-track: rgba(245, 245, 247, 0.13);
+      --hairline: rgba(255, 255, 255, 0.1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-sans);
+      font-size: var(--text-body);
+      line-height: 1.65;
+      color: var(--ink-primary);
+      background-color: var(--canvas-bg);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+      transition: background-color var(--dur-base) var(--ease), color var(--dur-base) var(--ease);
+    }
+
+    /* Ambient Refraction Field */
+    .ambient-field {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .ambient-blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(88px);
+      will-change: transform;
+      animation: floatBlob 22s ease-in-out infinite alternate;
+    }
+    .blob-a { width: 560px; height: 560px; top: -120px; left: -80px; background: var(--blob-1); }
+    .blob-b { width: 620px; height: 620px; top: 18%; right: -140px; background: var(--blob-2); animation-delay: -7s; }
+    .blob-c { width: 520px; height: 520px; bottom: -120px; left: 26%; background: var(--blob-3); animation-delay: -13s; }
+    @keyframes floatBlob {
+      0%   { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(32px, 24px, 0) scale(1.06); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ambient-blob { animation: none; }
+    }
+
+    /* Gemini Relief Dot-Matrix Canvas */
+    #dotFieldCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .page-layer { position: relative; z-index: 2; }
+    a { color: inherit; text-decoration: none; }
+
+    code, pre, .mono, .metric-val, .level-tag, .chart-val {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum" 1, "zero" 1;
+    }
+
+    :not(pre) > code {
+      font-size: 0.875em;
+      background: var(--glass-nested);
+      color: var(--ink-primary);
+      padding: 2px 6px;
+      border-radius: 6px;
+      box-shadow: inset 0 0 0 1px var(--hairline);
+    }
+
+    /* Monochrome 1.5px Linear Icons */
+    .icon {
+      display: inline-block;
+      flex-shrink: 0;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .icon-16 { width: 16px; height: 16px; }
+    .icon-20 { width: 20px; height: 20px; }
+
+    /* Apple Liquid Glass Material + Specular Pointer Glint */
+    .liquid-glass {
+      position: relative;
+      background: var(--glass-bg);
+      backdrop-filter: blur(28px) saturate(210%);
+      -webkit-backdrop-filter: blur(28px) saturate(210%);
+      border: 1px solid var(--glass-border);
+      box-shadow:
+        inset 0 1.5px 0 var(--glass-spec-top),
+        inset 1px 0 0 var(--glass-border),
+        inset 0 -1px 0 var(--glass-spec-bottom),
+        0 0 0 1px var(--glass-outer-stroke),
+        var(--glass-shadow);
+      overflow: hidden;
+    }
+    .liquid-glass::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(
+        340px circle at var(--mx, -400px) var(--my, -400px),
+        var(--glass-rim-glow),
+        transparent 68%
+      );
+      opacity: 0;
+      transition: opacity var(--dur-base) var(--ease);
+    }
+    .liquid-glass:hover::before { opacity: 0.55; }
+    .liquid-glass > * { position: relative; z-index: 1; }
+
+    /* Container & 12-Col Grid */
+    .container {
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding-inline: var(--space-6);
+    }
+    .grid-12 {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: var(--grid-gutter);
+    }
+    .col-4 { grid-column: span 4; }
+    .col-5 { grid-column: span 5; }
+    .col-6 { grid-column: span 6; }
+    .col-7 { grid-column: span 7; }
+    .col-12 { grid-column: span 12; }
+
+    section[id] { scroll-margin-top: 96px; }
+
+    /* Floating Pill Navigation */
+    .nav-shell {
+      position: sticky;
+      top: var(--space-4);
+      z-index: 100;
+      padding-inline: var(--space-6);
+      margin-top: var(--space-4);
+    }
+    .navbar {
+      max-width: calc(var(--container-max) - var(--space-12));
+      margin-inline: auto;
+      height: 56px;
+      padding: 0 var(--space-4);
+      border-radius: 999px;
+      background: var(--glass-nav);
+      backdrop-filter: blur(30px) saturate(210%);
+      -webkit-backdrop-filter: blur(30px) saturate(210%);
+      border: 1px solid var(--glass-border);
+      box-shadow:
+        inset 0 1.5px 0 var(--glass-spec-top),
+        0 0 0 1px var(--glass-outer-stroke),
+        var(--glass-nav-shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-4);
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      font-weight: 600;
+      font-size: var(--text-sm);
+      letter-spacing: -0.02em;
+      padding-left: var(--space-2);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .brand .icon { color: var(--accent); }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: var(--space-1);
+    }
+    .nav-links a {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: var(--text-xs);
+      font-weight: 500;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+    }
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--ink-primary);
+      background: var(--glass-nested-hover);
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      flex-shrink: 0;
+    }
+
+    /* Buttons (strictly nowrap + flex-shrink:0 so text never overflows) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-2);
+      min-height: 40px;
+      padding: 0 var(--space-4);
+      border-radius: 999px;
+      font-family: var(--font-sans);
+      font-size: var(--text-sm);
+      font-weight: 500;
+      line-height: 1;
+      white-space: nowrap;
+      flex-shrink: 0;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg-strong);
+      color: var(--ink-primary);
+      box-shadow:
+        inset 0 1px 0 var(--glass-spec-top),
+        0 2px 8px rgba(15, 23, 42, 0.06);
+      cursor: pointer;
+      transition: transform var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
+    }
+    .btn:hover {
+      background: var(--glass-nested-hover);
+      box-shadow: inset 0 1px 0 var(--glass-spec-top), 0 4px 14px rgba(15, 23, 42, 0.1);
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn:focus-visible,
+    button:focus-visible,
+    input:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--ink-inverse);
+      border-color: transparent;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.35),
+        0 6px 18px rgba(0, 113, 227, 0.28);
+    }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.4),
+        0 8px 22px rgba(0, 113, 227, 0.34);
+    }
+    .btn-sm {
+      min-height: 32px;
+      padding: 0 14px;
+      font-size: var(--text-xs);
+    }
+
+    /* Hero */
+    .hero {
+      padding: var(--space-12) 0;
+    }
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: var(--space-3);
+    }
+    .hero h1 {
+      font-size: var(--text-display);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      color: var(--ink-primary);
+      margin-bottom: var(--space-4);
+    }
+    .hero-lead {
+      font-size: var(--text-lead);
+      line-height: 1.65;
+      color: var(--ink-secondary);
+      margin-bottom: var(--space-6);
+    }
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-3);
+      margin-bottom: var(--space-8);
+    }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-3);
+    }
+    .mini-stat {
+      border-radius: var(--radius-md);
+      padding: var(--space-4);
+    }
+    .mini-stat .metric-val {
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      margin-bottom: var(--space-1);
+    }
+    .mini-stat .metric-val span { color: var(--accent); }
+    .mini-stat .metric-label {
+      font-size: var(--text-xs);
+      color: var(--ink-tertiary);
+    }
+
+    /* Hero Right: 1-Click AI Deploy Card */
+    .deploy-card {
+      border-radius: var(--radius-lg);
+      padding: var(--space-6);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+    .deploy-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+    }
+    .deploy-head h2 {
+      font-size: var(--text-h3);
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      white-space: nowrap;
+    }
+    .deploy-head h2 .icon { color: var(--accent); }
+    .seg-bar {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 2px;
+      padding: 3px;
+      border-radius: 999px;
+      background: var(--glass-nested);
+      box-shadow: inset 0 0 0 1px var(--hairline);
+    }
+    .seg-btn {
+      height: 28px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-family: var(--font-sans);
+      font-size: var(--text-xs);
+      font-weight: 500;
+      line-height: 1;
+      white-space: nowrap;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: all var(--dur-fast) var(--ease);
+    }
+    .seg-btn.active {
+      background: var(--glass-bg-strong);
+      color: var(--ink-primary);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.1);
+    }
+
+    .chip-group-label {
+      font-size: var(--text-xs);
+      font-weight: 500;
+      color: var(--ink-tertiary);
+      margin-bottom: var(--space-2);
+    }
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+    }
+    .toggle-chip {
+      height: 28px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--hairline);
+      background: var(--glass-nested);
+      color: var(--ink-secondary);
+      font-family: var(--font-sans);
+      font-size: var(--text-xs);
+      font-weight: 500;
+      line-height: 1;
+      white-space: nowrap;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: all var(--dur-fast) var(--ease);
+    }
+    .toggle-chip:hover { color: var(--ink-primary); }
+    .toggle-chip.active {
+      background: var(--accent-tint);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .deploy-box {
+      background: var(--glass-code);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-sm);
+      padding: var(--space-4);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.65;
+      color: var(--ink-primary);
+      max-height: 200px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .deploy-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      font-size: var(--text-xs);
+      color: var(--ink-tertiary);
+    }
+    .deploy-foot > span {
+      flex: 1 1 200px;
+      min-width: 0;
+    }
+
+    /* Sections */
+    section { padding: var(--space-12) 0; }
+    .section-head { margin-bottom: var(--space-6); }
+    .section-head h2 {
+      font-size: var(--text-h2);
+      font-weight: 600;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      margin-bottom: var(--space-2);
+    }
+    .section-head p {
+      font-size: var(--text-body);
+      color: var(--ink-secondary);
+      max-width: 60ch;
+    }
+
+    .panel {
+      border-radius: var(--radius-lg);
+      padding: var(--space-8);
+    }
+
+    /* Section 1: Token Savings (Clean 3-Card Comparison) */
+    .compare-card {
+      border-radius: var(--radius-md);
+      padding: var(--space-6);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+    .compare-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-2);
+    }
+    .compare-top h3 { font-size: var(--text-h3); font-weight: 600; }
+    .chart-val { font-size: var(--text-xs); font-weight: 600; color: var(--accent); white-space: nowrap; }
+    .bar-pair { display: flex; flex-direction: column; gap: 6px; }
+    .bar-row {
+      display: grid;
+      grid-template-columns: 52px 1fr;
+      align-items: center;
+      gap: var(--space-2);
+      font-size: 11px;
+      color: var(--ink-tertiary);
+    }
+    .bar-track {
+      height: 10px;
+      width: 100%;
+      border-radius: 999px;
+      background: var(--glass-nested);
+      overflow: hidden;
+    }
+    .bar-fill { height: 100%; border-radius: 999px; background: var(--bar-track); }
+    .bar-fill.primary { background: var(--accent); }
+    .compare-desc {
+      font-size: var(--text-sm);
+      color: var(--ink-secondary);
+      line-height: 1.55;
+    }
+
+    /* Section 2: L0-L3 Prevention Cards */
+    .ladder-table {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+      margin-bottom: var(--space-6);
+    }
+    .ladder-row {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 56px 200px 200px 1fr;
+      gap: var(--space-4);
+      align-items: center;
+      padding: var(--space-4) var(--space-6);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg);
+      backdrop-filter: blur(22px) saturate(190%);
+      -webkit-backdrop-filter: blur(22px) saturate(190%);
+      box-shadow: inset 0 1px 0 var(--glass-spec-top), 0 0 0 1px var(--glass-outer-stroke);
+      color: var(--ink-primary);
+      text-align: left;
+      cursor: pointer;
+      transition: all var(--dur-fast) var(--ease);
+    }
+    .ladder-row:hover { background: var(--glass-bg-strong); }
+    .ladder-row.active {
+      background: var(--glass-bg-strong);
+      border-color: var(--accent);
+      box-shadow: inset 3px 0 0 var(--accent), inset 0 1px 0 var(--glass-spec-top), var(--glass-shadow);
+    }
+    .level-tag {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 24px;
+      border-radius: 6px;
+      font-size: var(--text-xs);
+      font-weight: 600;
+      background: var(--glass-nested);
+      color: var(--ink-secondary);
+    }
+    .ladder-row.active .level-tag { background: var(--accent-tint); color: var(--accent); }
+    .ladder-name { font-size: var(--text-sm); font-weight: 600; }
+    .ladder-sub { display: block; font-size: var(--text-xs); color: var(--ink-tertiary); }
+    .slot-wrap { display: flex; align-items: center; gap: var(--space-3); }
+    .slots { display: inline-flex; gap: 4px; }
+    .slot { width: 14px; height: 10px; border-radius: 3px; background: var(--bar-track); }
+    .slot.filled { background: var(--ink-tertiary); }
+    .ladder-row.active .slot.filled { background: var(--accent); }
+    .slot-meta { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--ink-secondary); white-space: nowrap; }
+    .ladder-gate { font-size: var(--text-sm); color: var(--ink-secondary); justify-self: end; }
+    .ladder-row.active .ladder-gate { color: var(--ink-primary); font-weight: 500; }
+
+    .sim-detail { border-radius: var(--radius-lg); padding: var(--space-6); }
+    .sim-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-4);
+      margin-bottom: var(--space-4);
+    }
+    .sim-box {
+      background: var(--glass-nested);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-md);
+      padding: var(--space-4);
+    }
+    .sim-box-label {
+      font-size: var(--text-xs);
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: var(--space-2);
+    }
+    .sim-box-val { font-size: var(--text-sm); color: var(--ink-secondary); line-height: 1.6; }
+    .sim-example {
+      background: var(--glass-nested);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      padding: var(--space-4);
+      font-size: var(--text-sm);
+      color: var(--ink-primary);
+    }
+
+    /* Section 3: File Explorer */
+    .explorer-list { display: flex; flex-direction: column; gap: var(--space-2); }
+    .file-item {
+      width: 100%;
+      padding: var(--space-3) var(--space-4);
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      background: var(--glass-nested);
+      color: var(--ink-primary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      text-align: left;
+      transition: all var(--dur-fast) var(--ease);
+    }
+    .file-item:hover { background: var(--glass-nested-hover); }
+    .file-item.active {
+      background: var(--glass-bg-strong);
+      border-color: var(--accent);
+      box-shadow: 0 4px 14px rgba(0, 113, 227, 0.12);
+    }
+    .file-left {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      min-width: 0;
+    }
+    .file-left .icon { color: var(--accent); }
+    .file-name { font-size: var(--text-sm); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .file-sub { display: block; font-family: var(--font-mono); font-size: 11px; color: var(--ink-tertiary); }
+    .viewer-shell { display: flex; flex-direction: column; height: 100%; gap: var(--space-3); }
+    .viewer-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      font-size: var(--text-xs);
+      color: var(--ink-secondary);
+    }
+    .viewer-code {
+      flex: 1;
+      background: var(--glass-code);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-md);
+      padding: var(--space-4);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.65;
+      color: var(--ink-primary);
+      min-height: 296px;
+      max-height: 340px;
+      overflow: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    /* Section 4: Manual Copy for Doubao / Web AI */
+    .field label {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2);
+      font-size: var(--text-xs);
+      font-weight: 500;
+      color: var(--ink-secondary);
+      margin-bottom: var(--space-2);
+    }
+    .quick-presets { display: inline-flex; gap: var(--space-2); }
+    .preset-chip {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--hairline);
+      background: var(--glass-nested);
+      color: var(--ink-secondary);
+      cursor: pointer;
+    }
+    .preset-chip:hover { color: var(--ink-primary); background: var(--glass-nested-hover); }
+    .field input {
+      width: 100%;
+      height: 40px;
+      padding: 0 var(--space-3);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--hairline);
+      background: var(--glass-nested);
+      color: var(--ink-primary);
+      font-family: var(--font-mono);
+      font-size: var(--text-code);
+    }
+    .wb-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-1);
+      padding: var(--space-1);
+      margin: var(--space-6) 0 var(--space-4);
+      border-radius: 14px;
+      background: var(--glass-nested);
+      border: 1px solid var(--hairline);
+    }
+    .wb-tab {
+      height: 32px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-sans);
+      font-size: var(--text-xs);
+      font-weight: 500;
+      line-height: 1;
+      white-space: nowrap;
+      flex-shrink: 0;
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      transition: all var(--dur-fast) var(--ease);
+    }
+    .wb-tab:hover { color: var(--ink-primary); }
+    .wb-tab.active {
+      background: var(--glass-bg-strong);
+      color: var(--ink-primary);
+      box-shadow: inset 0 1px 0 var(--glass-spec-top), 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+    .wb-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      margin-bottom: var(--space-3);
+      font-size: var(--text-xs);
+      color: var(--ink-secondary);
+    }
+    .code-box {
+      background: var(--glass-code);
+      border: 1px solid var(--hairline);
+      color: var(--ink-primary);
+      border-radius: var(--radius-md);
+      padding: var(--space-4);
+      font-family: var(--font-mono);
+      font-size: var(--text-code);
+      line-height: 1.65;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: var(--space-12);
+      padding: var(--space-8) 0 var(--space-12);
+      border-top: 1px solid var(--hairline);
+      font-size: var(--text-xs);
+      color: var(--ink-tertiary);
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-4);
+    }
+    .footer-links { display: flex; gap: var(--space-6); }
+    .footer-links a:hover { color: var(--ink-primary); }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: var(--space-6);
+      right: var(--space-6);
+      background: var(--glass-bg-strong);
+      backdrop-filter: blur(24px) saturate(200%);
+      -webkit-backdrop-filter: blur(24px) saturate(200%);
+      color: var(--ink-primary);
+      border: 1px solid var(--glass-border);
+      box-shadow: inset 0 1px 0 var(--glass-spec-top), var(--glass-nav-shadow);
+      font-size: var(--text-xs);
+      font-weight: 600;
+      padding: var(--space-3) var(--space-4);
+      border-radius: 999px;
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+      z-index: 200;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* Responsive */
+    @media (max-width: 1023px) {
+      .grid-12 { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-4); }
+      .col-12, .col-7, .col-6, .col-5 { grid-column: span 6; }
+      .col-4 { grid-column: span 3; }
+      .ladder-row { grid-template-columns: 56px 1fr; row-gap: var(--space-2); }
+      .ladder-gate { justify-self: start; grid-column: 1 / -1; }
+      .slot-wrap { grid-column: 1 / -1; }
+      .sim-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 639px) {
+      .container, .nav-shell { padding-inline: var(--space-4); }
+      .nav-links { display: none; }
+      .hero { padding: var(--space-8) 0; }
+      section { padding: var(--space-8) 0; }
+      .panel, .sim-detail, .deploy-card { padding: var(--space-4); }
+      .grid-12 { grid-template-columns: 1fr; gap: var(--space-4); }
+      .col-12, .col-7, .col-6, .col-5, .col-4 { grid-column: span 1; }
+      .hero-stats { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-field" aria-hidden="true">
+    <div class="ambient-blob blob-a"></div>
+    <div class="ambient-blob blob-b"></div>
+    <div class="ambient-blob blob-c"></div>
+  </div>
+  <canvas id="dotFieldCanvas" aria-hidden="true"></canvas>
+
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="ic-brand" viewBox="0 0 24 24">
+      <path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="M3 12l9 5 9-5"/><path d="M3 16l9 5 9-5"/>
+    </symbol>
+    <symbol id="ic-sun" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+    </symbol>
+    <symbol id="ic-moon" viewBox="0 0 24 24">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/>
+    </symbol>
+    <symbol id="ic-arrow-up-right" viewBox="0 0 24 24">
+      <path d="M7 17 17 7M9 7h8v8"/>
+    </symbol>
+    <symbol id="ic-copy" viewBox="0 0 24 24">
+      <rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+    </symbol>
+    <symbol id="ic-check" viewBox="0 0 24 24">
+      <path d="M20 6 9 17l-5-5"/>
+    </symbol>
+    <symbol id="ic-spark" viewBox="0 0 24 24">
+      <path d="M12 3v4M12 17v4M3 12h4M17 12h4M6.34 6.34l2.83 2.83M14.83 14.83l2.83 2.83M17.66 6.34l-2.83 2.83M9.17 14.83l-2.83 2.83"/>
+    </symbol>
+    <symbol id="ic-terminal" viewBox="0 0 24 24">
+      <rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/>
+    </symbol>
+    <symbol id="ic-handoff" viewBox="0 0 24 24">
+      <path d="M7 17H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v3"/><path d="M10 12h10a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H10a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1Z"/><path d="m14 15 2 1.5L14 18"/>
+    </symbol>
+    <symbol id="ic-file" viewBox="0 0 24 24">
+      <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5"/>
+    </symbol>
+    <symbol id="ic-code" viewBox="0 0 24 24">
+      <path d="m8 9-3 3 3 3M16 9l3 3-3 3M13.5 6l-3 12"/>
+    </symbol>
+  </svg>
+
+  <div class="page-layer">
+    <!-- Floating Navbar -->
+    <div class="nav-shell">
+      <nav class="navbar">
+        <a class="brand" href="#top">
+          <svg class="icon icon-20" aria-hidden="true"><use href="#ic-brand"/></svg>
+          <span>AI Workflow</span>
+        </a>
+        <div class="nav-links" id="navLinks">
+          <a href="#savings">省多少 Token</a>
+          <a href="#tiers">防乱改机制</a>
+          <a href="#explorer">包含内容</a>
+          <a href="#workbench">手动配置</a>
+        </div>
+        <div class="nav-actions">
+          <button class="btn btn-sm" id="themeToggle" type="button" aria-label="切换明暗主题">
+            <svg class="icon icon-16" id="themeIcon" aria-hidden="true"><use href="#ic-moon"/></svg>
+            <span id="themeText">暗色</span>
+          </button>
+          <a class="btn btn-sm btn-primary" href="https://github.com/sysyqy/ai-workflow" target="_blank" rel="noopener">
+            <span>GitHub</span>
+            <svg class="icon icon-16" aria-hidden="true"><use href="#ic-arrow-up-right"/></svg>
+          </a>
+        </div>
+      </nav>
+    </div>
+
+    <main id="top" class="container">
+      <!-- Hero -->
+      <section class="hero">
+        <div class="grid-12">
+          <div class="hero-left col-6">
+            <div class="eyebrow">AI WORKFLOW</div>
+            <h1>一套规则，用好所有 AI</h1>
+            <p class="hero-lead">
+              把右边这段口令直接发给你的 AI，就能自动装好全套规则、3 个现成技能与检查脚本。以后换电脑、换工具也不用重头再教。
+            </p>
+            <div class="hero-cta">
+              <a class="btn btn-primary" href="#explorer">看看里面有什么</a>
+              <a class="btn" href="#workbench">豆包 / 网页端配置</a>
+            </div>
+            <div class="hero-stats">
+              <div class="mini-stat liquid-glass">
+                <div class="metric-val"><span>23</span> 行</div>
+                <div class="metric-label">极简主规则，省额度</div>
+              </div>
+              <div class="mini-stat liquid-glass">
+                <div class="metric-val"><span>3</span> 套技能</div>
+                <div class="metric-label">设计、交接、自动部署</div>
+              </div>
+              <div class="mini-stat liquid-glass">
+                <div class="metric-val"><span>7</span> 类 AI</div>
+                <div class="metric-label">改一处，全工具同步</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 1-Click Deploy Card -->
+          <div class="deploy-card liquid-glass col-6">
+            <div class="deploy-head">
+              <h2>
+                <svg class="icon icon-16" aria-hidden="true"><use href="#ic-terminal"/></svg>
+                <span>一键部署</span>
+              </h2>
+              <div class="seg-bar" id="deployModeSeg">
+                <button class="seg-btn active" data-mode="ai" type="button">发给 AI 自动装</button>
+                <button class="seg-btn" data-mode="win" type="button">Windows</button>
+                <button class="seg-btn" data-mode="unix" type="button">macOS</button>
+              </div>
+            </div>
+
+            <div>
+              <div class="chip-group-label">勾选你正在用的工具</div>
+              <div class="chip-row" id="heroToolChips">
+                <button class="toggle-chip active" data-tool="Antigravity" type="button">Antigravity</button>
+                <button class="toggle-chip active" data-tool="Claude Code" type="button">Claude Code</button>
+                <button class="toggle-chip active" data-tool="Codex CLI" type="button">Codex CLI</button>
+                <button class="toggle-chip" data-tool="Cursor" type="button">Cursor</button>
+                <button class="toggle-chip" data-tool="DSH" type="button">DSH</button>
+                <button class="toggle-chip" data-tool="WorkBuddy" type="button">WorkBuddy</button>
+                <button class="toggle-chip active" data-tool="豆包" type="button">豆包</button>
+              </div>
+            </div>
+
+            <pre class="deploy-box" id="heroDeployOutput"></pre>
+
+            <div class="deploy-foot">
+              <span id="heroDeployHint">直接发给 Antigravity、Claude Code、Codex、Cursor 或 DSH</span>
+              <button class="btn btn-sm btn-primary" id="copyHeroDeployBtn" data-label="复制口令" type="button">
+                <svg class="icon icon-16" aria-hidden="true"><use href="#ic-copy"/></svg>
+                <span>复制口令</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 1: Token Savings -->
+      <section id="savings">
+        <div class="section-head">
+          <h2>为什么更省 Token、更好维护？</h2>
+          <p>所有 AI 共用一份精简主规则，长流程按需加载，不浪费每次对话的上下文额度。</p>
+        </div>
+
+        <div class="grid-12">
+          <div class="compare-card liquid-glass col-4">
+            <div class="compare-top">
+              <h3>主规则精简一半</h3>
+              <span class="chart-val">23 / 45 行</span>
+            </div>
+            <div class="bar-pair">
+              <div class="bar-row"><span>上限</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div></div>
+              <div class="bar-row"><span>现在</span><div class="bar-track"><div class="bar-fill primary" style="width:51%"></div></div></div>
+            </div>
+            <p class="compare-desc">根目录 <code>AGENTS.md</code> 仅保留核心红线，不拖慢启动，也不会触发工具截断。</p>
+          </div>
+
+          <div class="compare-card liquid-glass col-4">
+            <div class="compare-top">
+              <h3>每轮少占约 31%</h3>
+              <span class="chart-val">-31% 体积</span>
+            </div>
+            <div class="bar-pair">
+              <div class="bar-row"><span>以前</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div></div>
+              <div class="bar-row"><span>现在</span><div class="bar-track"><div class="bar-fill primary" style="width:69%"></div></div></div>
+            </div>
+            <p class="compare-desc">详细步骤和技能平时不加载，用到才打开，保持 Prompt 缓存稳定省额度。</p>
+          </div>
+
+          <div class="compare-card liquid-glass col-4">
+            <div class="compare-top">
+              <h3>改一处全工具生效</h3>
+              <span class="chart-val">N &rarr; 1</span>
+            </div>
+            <div class="bar-pair">
+              <div class="bar-row"><span>以前</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div></div>
+              <div class="bar-row"><span>现在</span><div class="bar-track"><div class="bar-fill primary" style="width:20%"></div></div></div>
+            </div>
+            <p class="compare-desc">不再给每个 AI 重复贴几千字。电脑全局只放 5 行短指针，彻底告别版本打架。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: L0-L3 Prevention -->
+      <section id="tiers">
+        <div class="section-head">
+          <h2>怎么防止 AI 乱改文件？</h2>
+          <p>按任务大小分 4 档：小事直接干，大事必须先停住等你点头。点击任意一行查看细节。</p>
+        </div>
+
+        <div class="ladder-table" id="simTabs">
+          <button class="ladder-row active" data-level="L0" type="button">
+            <span class="level-tag">L0</span>
+            <div><span class="ladder-name">平时闲聊问问题</span><span class="ladder-sub">不碰任何文件</span></div>
+            <div class="slot-wrap">
+              <span class="slots" aria-hidden="true"><span class="slot"></span><span class="slot"></span><span class="slot"></span><span class="slot"></span><span class="slot"></span><span class="slot"></span></span>
+              <span class="slot-meta">不读档</span>
+            </div>
+            <span class="ladder-gate">直接回答，绝不乱记规则</span>
+          </button>
+
+          <button class="ladder-row" data-level="L1" type="button">
+            <span class="level-tag">L1</span>
+            <div><span class="ladder-name">改单个文件小地方</span><span class="ladder-sub">你已说清改哪行</span></div>
+            <div class="slot-wrap">
+              <span class="slots" aria-hidden="true"><span class="slot filled"></span><span class="slot"></span><span class="slot"></span><span class="slot"></span><span class="slot"></span><span class="slot"></span></span>
+              <span class="slot-meta">只读进度</span>
+            </div>
+            <span class="ladder-gate">先说一句改什么，再直接做</span>
+          </button>
+
+          <button class="ladder-row" data-level="L2" type="button">
+            <span class="level-tag">L2</span>
+            <div><span class="ladder-name">多文件 / 改配置 / 删文件</span><span class="ladder-sub">有变动风险的任务</span></div>
+            <div class="slot-wrap">
+              <span class="slots" aria-hidden="true"><span class="slot filled"></span><span class="slot filled"></span><span class="slot filled"></span><span class="slot filled"></span><span class="slot filled"></span><span class="slot"></span></span>
+              <span class="slot-meta">读核心规则</span>
+            </div>
+            <span class="ladder-gate">列计划停住，等你回“执行”</span>
+          </button>
+
+          <button class="ladder-row" data-level="L3" type="button">
+            <span class="level-tag">L3</span>
+            <div><span class="ladder-name">大项目 / 跨目录重构</span><span class="ladder-sub">需求复杂或还不清楚</span></div>
+            <div class="slot-wrap">
+              <span class="slots" aria-hidden="true"><span class="slot filled"></span><span class="slot filled"></span><span class="slot filled"></span><span class="slot filled"></span><span class="slot filled"></span><span class="slot filled"></span></span>
+              <span class="slot-meta">读全套文档</span>
+            </div>
+            <span class="ladder-gate">先问清分歧，出完整计划再动</span>
+          </button>
+        </div>
+
+        <div class="sim-detail liquid-glass">
+          <div class="sim-grid">
+            <div class="sim-box">
+              <div class="sim-box-label">AI 会读什么</div>
+              <div class="sim-box-val" id="simRead"></div>
+            </div>
+            <div class="sim-box">
+              <div class="sim-box-label">怎么防乱改</div>
+              <div class="sim-box-val" id="simBrake"></div>
+            </div>
+            <div class="sim-box">
+              <div class="sim-box-label">做完怎么验收</div>
+              <div class="sim-box-val" id="simClose"></div>
+            </div>
+          </div>
+          <div class="sim-example" id="simExample"></div>
+        </div>
+      </section>
+
+      <!-- Section 3: What's Inside (Interactive File Preview) -->
+      <section id="explorer">
+        <div class="section-head">
+          <h2>打包了哪些文件与技能？</h2>
+          <p>全部已剔除个人隐私。点左侧任一项，右侧直接预览源码或单独复制。</p>
+        </div>
+
+        <div class="panel liquid-glass">
+          <div class="grid-12">
+            <div class="col-5">
+              <div class="explorer-list" id="explorerList">
+                <button class="file-item active" data-file="agents" type="button">
+                  <span class="file-left">
+                    <svg class="icon icon-16" aria-hidden="true"><use href="#ic-file"/></svg>
+                    <span>
+                      <span class="file-name">统一主规则</span>
+                      <span class="file-sub">AGENTS.md</span>
+                    </span>
+                  </span>
+                </button>
+                <button class="file-item" data-file="claude" type="button">
+                  <span class="file-left">
+                    <svg class="icon icon-16" aria-hidden="true"><use href="#ic-file"/></svg>
+                    <span>
+                      <span class="file-name">Claude Code 自动接入</span>
+                      <span class="file-sub">CLAUDE.md</span>
+                    </span>
+                  </span>
+                </button>
+                <button class="file-item" data-file="apple" type="button">
+                  <span class="file-left">
+                    <svg class="icon icon-16" aria-hidden="true"><use href="#ic-spark"/></svg>
+                    <span>
+                      <span class="file-name">苹果液态玻璃设计技能</span>
+                      <span class="file-sub">skills/apple-design</span>
+                    </span>
+                  </span>
+                </button>
+                <button class="file-item" data-file="handoff" type="button">
+                  <span class="file-left">
+                    <svg class="icon icon-16" aria-hidden="true"><use href="#ic-handoff"/></svg>
+                    <span>
+                      <span class="file-name">交接单与根目录自检技能</span>
+                      <span class="file-sub">skills/handoff-and-audit</span>
+                    </span>
+                  </span>
+                </button>
+                <button class="file-item" data-file="scripts" type="button">
+                  <span class="file-left">
+                    <svg class="icon icon-16" aria-hidden="true"><use href="#ic-code"/></svg>
+                    <span>
+                      <span class="file-name">一键建项目与合规自检脚本</span>
+                      <span class="file-sub">scripts/new-project &amp; audit</span>
+                    </span>
+                  </span>
+                </button>
+              </div>
+            </div>
+
+            <div class="col-7">
+              <div class="viewer-shell">
+                <div class="viewer-bar">
+                  <span class="mono" id="viewerTitle">AGENTS.md</span>
+                  <button class="btn btn-sm" id="copyViewerBtn" data-label="复制文件" type="button">
+                    <svg class="icon icon-16" aria-hidden="true"><use href="#ic-copy"/></svg>
+                    <span>复制文件</span>
+                  </button>
+                </div>
+                <pre class="viewer-code" id="viewerCode"></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: Manual Copy for Doubao / Web AI -->
+      <section id="workbench">
+        <div class="section-head">
+          <h2>豆包、网页端与各工具手动配置</h2>
+          <p>填一次你的文件夹路径，所有工具的口令和配置自动替好，点一下就能复制粘贴。</p>
+        </div>
+
+        <div class="panel liquid-glass">
+          <div class="grid-12">
+            <div class="field col-6">
+              <label for="wsPath">
+                <span>你的工作区文件夹</span>
+                <span class="quick-presets">
+                  <button class="preset-chip" type="button" data-ws="D:\ai-workspace">Windows</button>
+                  <button class="preset-chip" type="button" data-ws="~/ai-workspace">macOS / Linux</button>
+                </span>
+              </label>
+              <input id="wsPath" type="text" value="D:\ai-workspace" placeholder="例如 D:\ai-workspace" />
+            </div>
+            <div class="field col-6">
+              <label for="protectedDirs">
+                <span>不想让 AI 碰的文件夹</span>
+              </label>
+              <input id="protectedDirs" type="text" value="个人相册、备份盘、系统敏感目录" placeholder="例如 D:\Photos、D:\Backups" />
+            </div>
+          </div>
+
+          <div class="wb-tabs" id="wbTabs">
+            <button class="wb-tab active" data-key="doubao" type="button">豆包</button>
+            <button class="wb-tab" data-key="web" type="button">网页端 AI</button>
+            <button class="wb-tab" data-key="handoff" type="button">换号接手</button>
+            <button class="wb-tab" data-key="antigravity" type="button">Antigravity</button>
+            <button class="wb-tab" data-key="claude" type="button">Claude Code</button>
+            <button class="wb-tab" data-key="codex" type="button">Codex CLI</button>
+            <button class="wb-tab" data-key="dsh" type="button">DSH</button>
+            <button class="wb-tab" data-key="workbuddy" type="button">WorkBuddy</button>
+          </div>
+
+          <div class="wb-meta">
+            <div id="wbTargetInfo"></div>
+            <button class="btn btn-sm btn-primary" id="copyPromptBtn" data-label="复制内容" type="button">
+              <svg class="icon icon-16" aria-hidden="true"><use href="#ic-copy"/></svg>
+              <span>复制内容</span>
+            </button>
+          </div>
+
+          <pre class="code-box" id="wbOutput"></pre>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container footer-inner">
+        <span>MIT License &middot; AI Workflow</span>
+        <div class="footer-links">
+          <a href="https://github.com/sysyqy/ai-workflow" target="_blank" rel="noopener">GitHub 仓库</a>
+          <a href="https://github.com/sysyqy/ai-workflow/blob/main/docs/quickstart.md" target="_blank" rel="noopener">详细教程</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast">已复制到剪贴板</div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+
+      // 1. Gemini Relief Dot-Matrix Canvas
+      (function initDotField() {
+        const canvas = document.getElementById('dotFieldCanvas');
+        if (!canvas || !canvas.getContext) return;
+        const ctx = canvas.getContext('2d');
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        const SPACING = 28;
+        const INNER_R = 108;
+        const OUTER_R = 210;
+        const BASE_RADIUS = 1.35;
+
+        let width = 0;
+        let height = 0;
+        let dpr = 1;
+
+        const pointer = {
+          targetX: -9999, targetY: -9999,
+          x: -9999, y: -9999,
+          strength: 0, targetStrength: 0
+        };
+
+        function getPalette() {
+          const isDark = root.getAttribute('data-theme') === 'dark';
+          if (isDark) {
+            return { baseRgb: [152, 156, 168], accentRgb: [41, 151, 255], baseAlpha: 0.28, depressAlpha: 0.06, peakAlpha: 0.94, highlightAlpha: 0.55 };
+          }
+          return { baseRgb: [92, 98, 112], accentRgb: [0, 113, 227], baseAlpha: 0.28, depressAlpha: 0.06, peakAlpha: 0.92, highlightAlpha: 0.72 };
+        }
+
+        function resize() {
+          dpr = Math.min(window.devicePixelRatio || 1, 2);
+          width = window.innerWidth;
+          height = window.innerHeight;
+          canvas.width = Math.floor(width * dpr);
+          canvas.height = Math.floor(height * dpr);
+          canvas.style.width = width + 'px';
+          canvas.style.height = height + 'px';
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          drawFrame(true);
+        }
+
+        function drawFrame(forceStatic) {
+          ctx.clearRect(0, 0, width, height);
+          const pal = getPalette();
+          const cols = Math.ceil(width / SPACING) + 1;
+          const rows = Math.ceil(height / SPACING) + 1;
+          const offsetX = (width % SPACING) * 0.5;
+          const offsetY = (height % SPACING) * 0.5;
+          const active = !forceStatic && !reducedMotion && pointer.strength > 0.004;
+
+          for (let r = 0; r < rows; r++) {
+            const gy = offsetY + r * SPACING;
+            for (let c = 0; c < cols; c++) {
+              const gx = offsetX + c * SPACING;
+              let drawX = gx, drawY = gy, radius = BASE_RADIUS, alpha = pal.baseAlpha, mix = 0, liftAmt = 0;
+
+              if (active) {
+                const dx = gx - pointer.x;
+                const dy = gy - pointer.y;
+                const dist = Math.hypot(dx, dy);
+
+                if (dist < INNER_R) {
+                  const t = 1 - dist / INNER_R;
+                  liftAmt = t * t * (3 - 2 * t) * pointer.strength;
+                  radius = BASE_RADIUS + liftAmt * 2.8;
+                  alpha = pal.baseAlpha + liftAmt * (pal.peakAlpha - pal.baseAlpha);
+                  mix = liftAmt;
+                  if (dist > 0.5) {
+                    const push = liftAmt * 4.4 * Math.sin((dist / INNER_R) * Math.PI);
+                    drawX += (dx / dist) * push;
+                    drawY += (dy / dist) * push;
+                  }
+                } else if (dist < OUTER_R) {
+                  const u = (dist - INNER_R) / (OUTER_R - INNER_R);
+                  const dip = Math.sin(u * Math.PI) * pointer.strength;
+                  radius = Math.max(0.48, BASE_RADIUS - dip * 0.8);
+                  alpha = pal.baseAlpha - dip * (pal.baseAlpha - pal.depressAlpha);
+                  if (dist > 0.5) {
+                    const pull = dip * 2.2;
+                    drawX -= (dx / dist) * pull;
+                    drawY -= (dy / dist) * pull;
+                  }
+                }
+              }
+
+              const cr = Math.round(pal.baseRgb[0] + (pal.accentRgb[0] - pal.baseRgb[0]) * mix);
+              const cg = Math.round(pal.baseRgb[1] + (pal.accentRgb[1] - pal.baseRgb[1]) * mix);
+              const cb = Math.round(pal.baseRgb[2] + (pal.accentRgb[2] - pal.baseRgb[2]) * mix);
+
+              ctx.fillStyle = 'rgba(' + cr + ',' + cg + ',' + cb + ',' + alpha.toFixed(3) + ')';
+              ctx.beginPath();
+              ctx.arc(drawX, drawY, radius, 0, Math.PI * 2);
+              ctx.fill();
+
+              if (liftAmt > 0.35) {
+                ctx.fillStyle = 'rgba(255,255,255,' + (liftAmt * pal.highlightAlpha).toFixed(3) + ')';
+                ctx.beginPath();
+                ctx.arc(drawX - radius * 0.26, drawY - radius * 0.28, Math.max(0.6, radius * 0.32), 0, Math.PI * 2);
+                ctx.fill();
+              }
+            }
+          }
+        }
+
+        let rafId = null;
+        function tick() {
+          const dx = pointer.targetX - pointer.x;
+          const dy = pointer.targetY - pointer.y;
+          const ds = pointer.targetStrength - pointer.strength;
+          pointer.x += dx * 0.17;
+          pointer.y += dy * 0.17;
+          pointer.strength += ds * 0.13;
+          drawFrame(false);
+
+          if (Math.abs(dx) > 0.2 || Math.abs(dy) > 0.2 || Math.abs(ds) > 0.004) {
+            rafId = requestAnimationFrame(tick);
+          } else {
+            pointer.x = pointer.targetX;
+            pointer.y = pointer.targetY;
+            pointer.strength = pointer.targetStrength;
+            drawFrame(false);
+            rafId = null;
+          }
+        }
+        function wake() { if (!reducedMotion && !rafId) rafId = requestAnimationFrame(tick); }
+
+        window.addEventListener('pointermove', function (e) {
+          if (pointer.strength < 0.01) { pointer.x = e.clientX; pointer.y = e.clientY; }
+          pointer.targetX = e.clientX; pointer.targetY = e.clientY; pointer.targetStrength = 1;
+          wake();
+        }, { passive: true });
+        window.addEventListener('pointerleave', function () { pointer.targetStrength = 0; wake(); });
+        window.addEventListener('blur', function () { pointer.targetStrength = 0; wake(); });
+        window.addEventListener('resize', resize, { passive: true });
+        window.__redrawDotField = function () { drawFrame(reducedMotion); };
+        resize();
+      })();
+
+      // 2. Specular Pointer Highlight on Liquid Glass Cards
+      document.querySelectorAll('.liquid-glass').forEach(function (card) {
+        card.addEventListener('pointermove', function (e) {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
+          card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
+        }, { passive: true });
+      });
+
+      // 3. Theme Toggle & Scroll Spy
+      const themeBtn = document.getElementById('themeToggle');
+      const themeText = document.getElementById('themeText');
+      const themeIconUse = document.querySelector('#themeIcon use');
+      const savedTheme = localStorage.getItem('aiwf-theme');
+      if (savedTheme === 'light' || savedTheme === 'dark') root.setAttribute('data-theme', savedTheme);
+
+      function syncThemeUi() {
+        const isDark = root.getAttribute('data-theme') === 'dark';
+        themeText.textContent = isDark ? '亮色' : '暗色';
+        themeIconUse.setAttribute('href', isDark ? '#ic-sun' : '#ic-moon');
+        if (window.__redrawDotField) window.__redrawDotField();
+      }
+      syncThemeUi();
+      themeBtn.addEventListener('click', function () {
+        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        localStorage.setItem('aiwf-theme', next);
+        syncThemeUi();
+      });
+
+      const navAnchors = Array.from(document.querySelectorAll('#navLinks a'));
+      const spySections = navAnchors.map(function (a) { return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              const id = '#' + entry.target.id;
+              navAnchors.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === id); });
+            }
+          });
+        }, { rootMargin: '-25% 0px -65% 0px' });
+        spySections.forEach(function (sec) { observer.observe(sec); });
+      }
+
+      // 4. Toast & Bug-Free Copy
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+      const btnTimers = new WeakMap();
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 1800);
+      }
+
+      async function copyWithFeedback(text, btnEl) {
+        try { await navigator.clipboard.writeText(text); } catch (e) {
+          const ta = document.createElement('textarea');
+          ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+          document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+        }
+        showToast('已复制到剪贴板');
+        if (btnEl) {
+          const defaultLabel = btnEl.getAttribute('data-label') || '复制';
+          const useEl = btnEl.querySelector('use');
+          const spanEl = btnEl.querySelector('span');
+          if (btnTimers.has(btnEl)) clearTimeout(btnTimers.get(btnEl));
+          if (useEl) useEl.setAttribute('href', '#ic-check');
+          if (spanEl) spanEl.textContent = '已复制';
+          const t = setTimeout(function () {
+            if (useEl) useEl.setAttribute('href', '#ic-copy');
+            if (spanEl) spanEl.textContent = defaultLabel;
+          }, 1600);
+          btnTimers.set(btnEl, t);
+        }
+      }
+
+      function joinWs(ws, sub) {
+        const clean = ws.replace(/[\\/]+$/, '');
+        const isWin = /^[A-Za-z]:\\/.test(clean) || clean.includes('\\');
+        const sep = isWin ? '\\' : '/';
+        return clean + sep + sub.replace(/[\\/]/g, sep);
+      }
+
+      // 5. Hero 1-Click Deploy Generator
+      const wsInput = document.getElementById('wsPath');
+      const protInput = document.getElementById('protectedDirs');
+      const heroDeployOutput = document.getElementById('heroDeployOutput');
+      const heroDeployHint = document.getElementById('heroDeployHint');
+      const copyHeroDeployBtn = document.getElementById('copyHeroDeployBtn');
+
+      let deployMode = 'ai';
+      const selectedTools = new Set(['Antigravity', 'Claude Code', 'Codex CLI', '豆包']);
+
+      function renderHeroDeploy() {
+        const ws = (wsInput.value || 'D:\\ai-workspace').trim();
+        const prot = (protInput.value || '个人相册、备份盘、系统敏感目录').trim();
+        const toolsArr = Array.from(selectedTools);
+        const toolsStr = toolsArr.length ? toolsArr.join(' / ') : '我电脑上已装的 AI 工具';
+
+        if (deployMode === 'ai') {
+          heroDeployHint.textContent = '直接发给 Antigravity、Claude Code、Codex、Cursor 或 DSH';
+          copyHeroDeployBtn.setAttribute('data-label', '复制口令');
+          copyHeroDeployBtn.querySelector('span').textContent = '复制口令';
+          heroDeployOutput.textContent =
+            '请读取 https://github.com/sysyqy/ai-workflow 里的 skills/deploy-ai-workflow/SKILL.md，帮我在本机部署这套多 AI 工作区：\n' +
+            '1. 工作区文件夹：' + ws + '\n' +
+            '2. 不让 AI 碰的目录：' + prot + '\n' +
+            '3. 我正在用的工具：' + toolsStr + '\n' +
+            '4. 一并安装全部 3 个技能和配套脚本。\n' +
+            '动手前先列出路径与备份方案等我回复“执行”，装完跑一遍自检脚本验收。';
+        } else if (deployMode === 'win') {
+          const winWs = ws.startsWith('~') ? 'D:\\ai-workspace' : ws;
+          heroDeployHint.textContent = '在 PowerShell 运行，不覆盖已有文件';
+          copyHeroDeployBtn.setAttribute('data-label', '复制命令');
+          copyHeroDeployBtn.querySelector('span').textContent = '复制命令';
+          heroDeployOutput.textContent =
+            'git clone https://github.com/sysyqy/ai-workflow.git\n' +
+            'cd ai-workflow\n' +
+            '.\\scripts\\init-workspace.ps1 -TargetDir "' + winWs + '"\n' +
+            '& "' + joinWs(winWs, 'scripts\\audit-workspace.ps1') + '"';
+        } else {
+          const unixWs = /^[A-Za-z]:/.test(ws) ? '~/ai-workspace' : ws;
+          heroDeployHint.textContent = '在终端运行，不覆盖已有文件';
+          copyHeroDeployBtn.setAttribute('data-label', '复制命令');
+          copyHeroDeployBtn.querySelector('span').textContent = '复制命令';
+          heroDeployOutput.textContent =
+            'git clone https://github.com/sysyqy/ai-workflow.git\n' +
+            'cd ai-workflow\n' +
+            'chmod +x ./scripts/init-workspace.sh\n' +
+            './scripts/init-workspace.sh "' + unixWs + '"\n' +
+            '"' + joinWs(unixWs, 'scripts/audit-workspace.sh') + '"';
+        }
+      }
+
+      document.querySelectorAll('#deployModeSeg .seg-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('#deployModeSeg .seg-btn').forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          deployMode = btn.getAttribute('data-mode');
+          renderHeroDeploy();
+        });
+      });
+
+      document.querySelectorAll('#heroToolChips .toggle-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          const tool = chip.getAttribute('data-tool');
+          if (selectedTools.has(tool)) { selectedTools.delete(tool); chip.classList.remove('active'); }
+          else { selectedTools.add(tool); chip.classList.add('active'); }
+          renderHeroDeploy();
+        });
+      });
+
+      copyHeroDeployBtn.addEventListener('click', function () {
+        copyWithFeedback(heroDeployOutput.textContent, copyHeroDeployBtn);
+      });
+
+      // 6. L0-L3 Simulator
+      const simData = {
+        L0: {
+          read: '不读任何规则和项目文件，省时间省额度。',
+          brake: '直接回答，不列计划、不啰嗦。',
+          close: '聊完即止，绝不偷偷把闲聊写进规则文件。',
+          example: '例子：“Git rebase 和 merge 有什么区别？” → 直接几句话讲清楚。'
+        },
+        L1: {
+          read: '只看目标项目里的进度记录，不乱扫其他目录。',
+          brake: '先用一句话说清楚要改哪行，再直接改完。',
+          close: '检查一下语法和编码没乱码就交差。',
+          example: '例子：“把 config.py 第 12 行超时时间从 10 改成 30。” → 说一句确认后马上改好。'
+        },
+        L2: {
+          read: '读取工作区核心规则和你指定的这 1 个项目目录。',
+          brake: '必须先列出改动路径、备份方案和验收项并停住，等你回复“执行”才动手。',
+          close: '改前先备份，做完跑根目录检查并给出验证结果。',
+          example: '例子：“给脚本加几个参数，顺便把旧脚本移到 archive 归档。” → 先停住等你同意再做。'
+        },
+        L3: {
+          read: '读取核心规则和项目已有方案文档，文件里能查到的绝不反复问你。',
+          brake: '先逐个对齐大方向分歧，再出完整执行计划停住等审批；批准后一口气做完。',
+          close: '跑根目录检查、逐条交验收证据、同步更新进度；只有你发 /learn 才沉淀经验。',
+          example: '例子：“把盘里的工作流整理脱敏，做成一个带官网的 GitHub 项目。” → 对齐 → 审批 → 验收。'
+        }
+      };
+
+      const simRows = document.querySelectorAll('#simTabs .ladder-row');
+      function selectTier(level) {
+        const d = simData[level];
+        simRows.forEach(function (r) { r.classList.toggle('active', r.getAttribute('data-level') === level); });
+        document.getElementById('simRead').textContent = d.read;
+        document.getElementById('simBrake').textContent = d.brake;
+        document.getElementById('simClose').textContent = d.close;
+        document.getElementById('simExample').textContent = d.example;
+      }
+      simRows.forEach(function (btn) {
+        btn.addEventListener('click', function () { selectTier(btn.getAttribute('data-level')); });
+      });
+      selectTier('L0');
+
+      // 7. File Explorer
+      const fileSnippets = {
+        agents: {
+          title: 'AGENTS.md',
+          code: '# AGENTS.md 本地 Agent 统一硬规则\n\n1. 按级读档：闲聊不读档；单文件小改只读进度；复杂任务按级读核心规则，不碰隐私隔离区与禁区目录。\n2. 根目录整洁：仅保留白名单文件与目录，完工前必跑自检。\n3. 动文件审批：单文件非破坏小改先说一句再做；删文件、挪目录、改配置或多文件改动必须先列计划与备份方案并停住，等你回复“执行”再动手。\n4. 禁抢鼠标与后台查证：未经许可不抢前台窗口，查报错优先后台搜索，同一方法试 2 次不灵就暂停换方向。\n5. 沉淀门禁：闲聊绝不自动记规则；只有发 /learn 或说“记住”时才先给提案，同意再写入。'
+        },
+        claude: {
+          title: 'CLAUDE.md',
+          code: '# CLAUDE.md\n\n@AGENTS.md\n\n本工作区以当前目录为根，相对路径跨电脑通用。\n按 ./rules/unified-workflow.md 分级读档：闲聊免读；单文件小改只读 PROGRESS.md；复杂任务按级读取核心规则。'
+        },
+        apple: {
+          title: '.agents/skills/apple-design/SKILL.md',
+          code: '---\nname: apple-design\ndescription: 构建官网、README、SVG 或 Web 界面，需要 Apple 8px 栅格、液态玻璃层次、单色线性图标与等宽数字排版时激活。\n---\n\n1. 8px 基准间距与 12 列栅格，SVG 统一 960px 等宽对齐。\n2. 亮/暗双模式液态玻璃：底层柔和光场 + 半透明毛玻璃 + 顶部镜面高光 + 鼠标掠光折射。\n3. 零 Emoji、单色 1.5px 线性 SVG 图标、去除杂乱徽章墙。\n4. SF Pro / Inter 无衬线 + 等宽数字 tabular-nums。\n5. Gemini 交互式凹凸点阵背景：内圈凸起、外圈凹陷，60fps 阻尼平滑。'
+        },
+        handoff: {
+          title: '.agents/skills/handoff-and-audit/SKILL.md',
+          code: '---\nname: handoff-and-audit\ndescription: 重型任务阶段完工需要换新对话接力，或交付前做根目录自检与验收核对时激活。\n---\n\n1. 弹性阶段交接：平时顺手正常聊；日志堆积或做完一个大阶段时，把目标、已完成、改动文件、排雷点和下一步写进 plans/handoff.md，新对话低成本接力。\n2. 完工根目录自检：确认工作区和项目根目录没乱堆临时文件，UTF-8 无乱码，逐条给证据再交卷。'
+        },
+        scripts: {
+          title: 'scripts/new-project & audit-workspace',
+          code: '# 一键新建标准四件套项目\n.\\scripts\\new-project.ps1 -Name "my-tool" -Type project\n\n# 一键跑完工合规自检\n.\\scripts\\audit-workspace.ps1 -WorkspaceRoot "D:\\ai-workspace"\n\n# 自动核验：根目录白名单 / AGENTS.md 23 行零括号 / CLAUDE.md 裸写 @AGENTS.md / 3 个 Skills 编码正常'
+        }
+      };
+
+      const viewerTitle = document.getElementById('viewerTitle');
+      const viewerCode = document.getElementById('viewerCode');
+      const copyViewerBtn = document.getElementById('copyViewerBtn');
+
+      function renderViewer(key) {
+        viewerTitle.textContent = fileSnippets[key].title;
+        viewerCode.textContent = fileSnippets[key].code;
+      }
+      document.querySelectorAll('#explorerList .file-item').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('#explorerList .file-item').forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          renderViewer(btn.getAttribute('data-file'));
+        });
+      });
+      copyViewerBtn.addEventListener('click', function () { copyWithFeedback(viewerCode.textContent, copyViewerBtn); });
+      renderViewer('agents');
+
+      // 8. Manual Client Config Generator
+      const wbTargetInfo = document.getElementById('wbTargetInfo');
+      const wbOutput = document.getElementById('wbOutput');
+      const wbTabs = document.querySelectorAll('#wbTabs .wb-tab');
+      const copyPromptBtn = document.getElementById('copyPromptBtn');
+      let activeWbKey = 'doubao';
+
+      function buildPromptText(key, ws, prot) {
+        const agentsRef = joinWs(ws, 'AGENTS.md');
+        const wfRef = joinWs(ws, 'rules/unified-workflow.md');
+        const prefRef = joinWs(ws, 'rules/preferences.md');
+        const skillRef = joinWs(ws, '.agents/skills');
+
+        const map = {
+          doubao: {
+            target: '豆包客户端 → 我的技能',
+            text: '本地 AI 任务主工作区为 ' + ws + '。按 ./rules/unified-workflow.md 分级干活：L0 闲聊直接答、不读档、不自动记规则；L1 我明确指明单文件与具体改法的非破坏性小改，先一句话说明再动手；L2/L3 涉及改动文件、删文件、挪目录、改配置、跑脚本或多步骤任务，先只读 AGENTS.md 与 ./rules/ 下核心文档，出简短计划并强制停住，等我回“执行”或“同意”才动手。严禁未点名扫 ./cache/private/，严禁碰 ' + prot + '；未经许可严禁抢鼠标或弹前台操控；查资料报错优先后台搜索，同一方法试 2 次不灵就暂停换方向；完工前必跑根目录自检并逐条举证。'
+          },
+          web: {
+            target: 'ChatGPT / Gemini / Claude / DeepSeek 系统提示词',
+            text: '请按以下规则协作：\n1. 闲聊直接简洁回答；涉及多步骤方案、改配置或写脚本的任务，先列简短计划、风险与验收标准并停住，等我回复“执行”再展开。\n2. 影响大方向的问题一次问一个并给推荐答案；不知道直接说不知道，查报错优先检索官方文档。\n3. 同一方法试 2 次不灵即暂停盲试并换方向取证；有新证据时说明差异可复验。\n4. 平时简单确认直接说人话；复杂汇报按结论、需要我做什么、下一步三段分层。\n5. 闲聊绝不自动记规则；只有我说“记住…”或 /learn 时先给提案，同意再记。'
+          },
+          handoff: {
+            target: '换账号或换 AI 新开对话的首条消息',
+            text: '我要接手做到一半的任务。\n1. 先只读 ./rules/ 下核心规则文档，再只读我指定的那个项目文件夹里的 PROGRESS.md、plans/handoff.md 和最近修改文件，不要扫无关目录和 ./cache/private/。\n2. 用不超过 6 句话汇报当前进度、最后改了什么和下一步计划。\n3. 停住等我确认后再动手。'
+          },
+          antigravity: {
+            target: '~/.gemini/config/rules/ai-workspace-root.md',
+            text: '---\ntrigger: always_on\n---\n\n# AI 统一主工作区指针\n\n- 统一主工作区为 `' + ws + '`，主规则见 `' + agentsRef + '`、`' + wfRef + '`、`' + prefRef + '` 与技能目录 `' + skillRef + '`。\n- 分级执行：L0 闲聊免读直答且不自动记规则；L1 单文件非破坏小改先说一句再做；L2/L3 与删改配置/挪目录/多文件改动一律先出计划停下等批准。\n- 安全红线：未许可禁抢鼠标或弹前台；禁未点名扫 `./cache/private/`；禁碰 `' + prot + '`。\n- 完工前必跑根目录自检并逐条举证。'
+          },
+          claude: {
+            target: '~/.claude/CLAUDE.md',
+            text: '# Claude Code 用户级全局规则指针\n\n主工作区为 `' + ws + '`，项目内由根目录 `CLAUDE.md` 独立一行裸写 `@AGENTS.md` 透传主规则；流程细则见 `' + wfRef + '`。\n\n- L0 闲聊直答不自动记规则；L1 单文件小改先说一句再做；L2/L3 先列计划停住等批准。\n- 未许可禁抢鼠标或弹前台；禁扫 `./cache/private/` 及碰 `' + prot + '`。\n- 完工前必跑根目录自检并逐条举证。'
+          },
+          codex: {
+            target: '~/.codex/AGENTS.md',
+            text: '# Codex 用户级全局规则指针\n\n主工作区为 ' + ws + '，主规则见 ' + agentsRef + ' 与 ' + wfRef + '。\n\n1. L0 闲聊直答不自动记规则；L1 单文件小改先说一句再做；L2/L3 涉及改文件、改配置或多步骤必须先列计划停住，等回复“执行”再动手。\n2. 未许可禁抢鼠标或弹前台；禁扫 ./cache/private/ 及碰 ' + prot + '。\n3. 完工必跑根目录自检并逐条举证。'
+          },
+          dsh: {
+            target: '~/.dsh/AGENTS.md',
+            text: '# DSH 用户级全局规则指针\n\n主工作区为 ' + ws + '，主规则见 ' + agentsRef + ' 与 ' + wfRef + '。\n\n1. L0 闲聊直答不自动记规则；L1 单文件小改先说一句再做；L2/L3 涉及改文件、删文件、挪目录、改配置或多步骤任务，必须先列简短计划并停住，等回复"执行"再动手。\n2. 未许可禁抢鼠标或弹前台；禁扫 ./cache/private/ 与 ' + prot + '。\n3. 完工前必跑根目录自检并逐条举证。'
+          },
+          workbuddy: {
+            target: 'WorkBuddy 自定义指令',
+            text: '主工作区为 ' + ws + '，主规则见 ' + agentsRef + ' 与 ' + wfRef + '。L0 闲聊直答不自动记规则；L1 单文件小改先说一句再做；L2/L3 必须先列简短计划并停住，等我回复“执行”再动手。严禁未许可抢鼠标/弹前台；严禁未点名扫 ./cache/private/ 或碰 ' + prot + '。完工前必跑根目录自检并逐条举证。'
+          }
+        };
+        return map[key];
+      }
+
+      function renderPrompt() {
+        const ws = (wsInput.value || 'D:\\ai-workspace').trim();
+        const prot = (protInput.value || '个人相册、备份盘、系统敏感目录').trim();
+        const built = buildPromptText(activeWbKey, ws, prot);
+        wbTargetInfo.textContent = '粘贴位置：';
+        const codeEl = document.createElement('code');
+        codeEl.textContent = built.target;
+        wbTargetInfo.appendChild(codeEl);
+        wbOutput.textContent = built.text;
+      }
+
+      wbTabs.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          wbTabs.forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          activeWbKey = btn.getAttribute('data-key');
+          renderPrompt();
+        });
+      });
+
+      document.querySelectorAll('.preset-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          wsInput.value = chip.getAttribute('data-ws');
+          renderPrompt();
+          renderHeroDeploy();
+        });
+      });
+
+      wsInput.addEventListener('input', function () { renderPrompt(); renderHeroDeploy(); });
+      protInput.addEventListener('input', function () { renderPrompt(); renderHeroDeploy(); });
+      copyPromptBtn.addEventListener('click', function () { copyWithFeedback(wbOutput.textContent, copyPromptBtn); });
+
+      renderPrompt();
+      renderHeroDeploy();
+    })();
+  </script>
+</body>
+</html>
